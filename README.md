@@ -1,563 +1,312 @@
 # 🦵 Multimodal AI-Based Early Osteoarthritis Risk Screening System
 
-<p align="center">
-  <img src="documentation/system_architecture.png"
-       alt="Multimodal Osteoarthritis Risk Screening Architecture"
-       width="100%">
-</p>
-
-<p align="center">
-  <b>Three Assessment Pathways | Three Machine Learning Models | One Unified Screening Result</b>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Domain-Healthcare%20AI-blue">
-  <img src="https://img.shields.io/badge/Hardware-ESP32-green">
-  <img src="https://img.shields.io/badge/Computer%20Vision-MediaPipe-orange">
-  <img src="https://img.shields.io/badge/ML-XGBoost%20%7C%20SVM-purple">
-  <img src="https://img.shields.io/badge/Competition-Vishwakarma%20Awards%202026--27-red">
-</p>
+An intelligent, low-cost and portable osteoarthritis (OA) risk-screening prototype integrating wearable motion sensors, computer vision, questionnaire-based assessment and machine learning to support preliminary OA risk assessment.
 
 ---
 
-## 📌 1. Introduction
+## 📌 1. Project Overview
 
-Osteoarthritis (OA) is a degenerative joint condition that affects the cartilage and other structures surrounding joints. The knee is one of the commonly affected joints. People experiencing OA-related symptoms may develop pain, stiffness, reduced mobility and changes in their walking patterns.
+Osteoarthritis (OA) is a degenerative joint condition that affects the cartilage and surrounding structures of joints, particularly the knees. Early identification of movement-related changes and symptoms can support timely clinical evaluation and appropriate healthcare intervention.
 
-Identifying these changes at an early stage can support timely clinical evaluation. However, access to specialized healthcare facilities and diagnostic resources can be limited in rural and underserved communities.
+The **Multimodal AI-Based Early Osteoarthritis Risk Screening System** is designed to provide an affordable, portable and non-invasive approach for preliminary osteoarthritis risk screening.
 
-The **Multimodal AI-Based Early Osteoarthritis Risk Screening System** is an affordable, portable and non-invasive research prototype designed to support preliminary osteoarthritis risk screening.
+The system combines three major sources of information:
 
-Unlike systems that depend on only one source of information, this project combines three different assessment pathways:
+1. **Computer Vision:** Uses a smartphone camera and MediaPipe Pose to analyze walking patterns, gait characteristics and posture.
+2. **Wearable Sensor Analysis:** Uses ESP32, MPU6050 motion sensors and piezoelectric sensing to capture knee movement and movement-related vibration information.
+3. **Questionnaire-Based Assessment:** Collects patient information and symptom responses using a WOMAC-based questionnaire.
 
-- **Computer Vision:** Analyzes walking patterns and posture using a smartphone camera and MediaPipe Pose.
-- **Wearable Motion and Vibration Sensing:** Captures knee movement and movement-related vibration using ESP32, MPU6050 sensors and a piezoelectric sensor.
-- **Questionnaire-Based Assessment:** Collects pain, stiffness and physical-function information using a digital WOMAC-based questionnaire.
+Machine learning models process these inputs independently. Their outputs are then intended to be combined through a risk-fusion model to generate an overall screening risk score from 0 to 100.
 
-Each pathway has its own machine learning model. The outputs of the three models are intended to be integrated using a separate multimodal risk-fusion model.
+The system also includes patient registration, questionnaire collection and automated screening report generation through a web-based interface.
 
-The final system is designed to generate an overall experimental screening risk score between 0 and 100 and present the result through a web-based application with automated report generation.
+The proposed solution aims to support healthcare workers in Primary Health Centres (PHCs), rural health camps and underserved communities.
 
-The proposed solution focuses on supporting healthcare workers in Primary Health Centres (PHCs), rural healthcare camps and resource-limited environments.
-
-**The system is intended for preliminary risk screening and research purposes. It is not a replacement for clinical diagnosis or professional medical evaluation.**
+**This system is intended for preliminary risk screening and does not replace clinical diagnosis or professional medical assessment.**
 
 ---
 
-## 🎯 2. Problem Statement
+## 🎯 2. Project Objectives
 
-In many rural and underserved communities, access to specialized osteoarthritis assessment may be limited by the availability of healthcare professionals, diagnostic facilities and affordable screening equipment.
-
-Conventional clinical evaluation may require physical examination and, when appropriate, radiological investigations.
-
-There is a need for an accessible preliminary screening approach that can collect multiple types of patient information and identify relevant symptom and movement patterns.
-
-This project addresses the problem by developing a multimodal system that combines:
-
-1. Patient-reported symptoms.
-2. Computer-vision-based gait characteristics.
-3. Wearable motion and vibration measurements.
-4. Machine-learning-based analysis.
-
-The objective is to provide a unified preliminary screening result that can assist healthcare workers in deciding whether further clinical evaluation may be appropriate.
+- Develop an affordable and portable osteoarthritis risk-screening prototype.
+- Analyze walking patterns and posture using computer vision.
+- Monitor knee movement using wearable MPU6050 motion sensors.
+- Capture movement-related vibration information using piezoelectric sensing.
+- Collect patient symptoms and functional information through a digital questionnaire.
+- Develop independent machine learning models for different input modalities.
+- Integrate the outputs of the individual models through a multimodal risk-fusion approach.
+- Generate an overall risk score between 0 and 100.
+- Provide an accessible patient registration and screening report-generation interface.
+- Support preliminary screening in rural healthcare environments.
 
 ---
 
-## 🎯 3. Project Objectives
+## ⚙️ 3. Key Features
 
-- Develop a low-cost and portable wearable screening prototype.
-- Capture knee movement using MPU6050 motion sensors.
-- Analyze movement-related vibration using piezoelectric sensing.
-- Extract gait and posture-related characteristics using MediaPipe Pose.
-- Collect patient information using a digital WOMAC-based questionnaire.
-- Develop separate machine learning models for vision, sensor and questionnaire inputs.
-- Integrate the three model outputs through a multimodal risk-fusion model.
-- Generate an overall screening score between 0 and 100.
-- Develop a web-based patient registration and assessment interface.
-- Generate patient screening reports automatically.
-- Explore an affordable screening approach suitable for rural healthcare environments.
+### 🧍 3.1 Computer Vision-Based Gait Analysis
+
+Uses smartphone camera input and MediaPipe Pose to identify body landmarks and analyze walking patterns.
+
+Key analysis areas include:
+
+- Walking pattern analysis
+- Gait-related movement features
+- Body posture assessment
+- Left and right movement comparison
+- Walking symmetry
+- Movement-related characteristics
+
+The extracted gait features are processed using a machine learning model to generate a preliminary assessment.
+
+### 📡 3.2 Wearable Motion Sensor Analysis
+
+Uses an ESP32 microcontroller interfaced with MPU6050 sensors to capture knee movement information.
+
+The wearable prototype uses two MPU6050 sensors and a piezoelectric sensor for one-leg testing.
+
+Key analysis areas include:
+
+- Acceleration measurements
+- Angular velocity
+- Orientation and movement patterns
+- Knee movement characteristics
+- Movement intensity
+- Sensor-derived features
+
+The acquired sensor data is processed and analyzed using a trained machine learning model.
+
+### 🔊 3.3 Piezoelectric Sensor Analysis
+
+A piezoelectric sensor is incorporated to capture movement-related vibration signals.
+
+The collected signals are processed to extract relevant characteristics for machine learning analysis.
+
+### 📋 3.4 WOMAC Questionnaire-Based Assessment
+
+Uses a digital questionnaire based on the Western Ontario and McMaster Universities Osteoarthritis Index (WOMAC).
+
+The questionnaire collects information related to:
+
+- Pain
+- Joint stiffness
+- Physical functioning
+- Patient-related information
+
+An XGBoost-based model is developed using historical WOMAC data to estimate the next recorded WOMAC score.
+
+This provides an additional questionnaire-based assessment input for the overall screening system.
+
+### 🧠 3.5 Multimodal Machine Learning Integration
+
+The system uses three individual assessment modules:
+
+1. Vision-based gait analysis model.
+2. Wearable sensor analysis model.
+3. WOMAC questionnaire-based model.
+
+The outputs of these models are intended to be passed to a separate risk-fusion model.
+
+The fusion model is designed to combine the three assessment outputs and generate an overall risk score between 0 and 100.
+
+### 📊 3.6 Overall Risk Score Generation
+
+The final system is designed to present:
+
+- Combined risk score (0–100)
+- Preliminary screening risk category
+- Patient screening information
+- Generated assessment report
+- General health and preventive suggestions
+
+### 🌐 3.7 Patient Registration and Web Interface
+
+The web-based interface provides:
+
+- Patient registration
+- Patient information management
+- Digital questionnaire collection
+- Video-based assessment
+- Sensor-based assessment
+- Model output integration
+- Screening report generation
 
 ---
 
-## ⚙️ 4. Understanding the Three Assessment Pathways
+## 🛠️ 4. Hardware Components
 
-The main concept of this project is to assess a patient using three different sources of information rather than depending on a single measurement.
-
-### 4.1 Computer Vision-Based Gait Analysis
-
-**Input:** Walking video captured using a smartphone camera.
-
-The system uses MediaPipe Pose to identify human body landmarks from the captured video.
-
-These landmarks are used to extract gait-related characteristics and movement patterns.
-
-The vision module focuses on:
-
-- Body landmark detection.
-- Walking pattern analysis.
-- Gait-related movement features.
-- Posture assessment.
-- Left and right movement comparison.
-- Walking symmetry.
-- Movement-related characteristics.
-
-The extracted features are processed by a vision-based Support Vector Machine (SVM) model.
-
-**Model output:** A vision-based gait assessment result.
-
-The current implementation uses approximately 22 gait-related features for bilateral gait analysis.
-
-### 4.2 Wearable Motion and Vibration Analysis
-
-**Input:** Data collected through the ESP32 wearable prototype.
-
-The wearable hardware uses:
-
-- ESP32 development board.
-- Two MPU6050 motion sensors.
-- One piezoelectric sensor.
-
-The two MPU6050 sensors capture movement information from different sensor positions on the leg.
-
-The piezoelectric sensor captures movement-related vibration signals.
-
-The ESP32 collects the sensor information for further processing.
-
-**MPU6050 measurements include:**
-
-- X-axis acceleration.
-- Y-axis acceleration.
-- Z-axis acceleration.
-- X-axis angular velocity.
-- Y-axis angular velocity.
-- Z-axis angular velocity.
-- Orientation-related estimates.
-- Movement intensity and rotation patterns.
-
-**Piezoelectric signal processing:**
-
-The acquired vibration signal is processed to extract useful characteristics for machine learning analysis.
-
-The sensor-processing pipeline includes relevant signal and statistical features.
-
-The combined sensor information is prepared for the trained sensor machine learning model.
-
-The current sensor analysis pipeline processes 144 features.
-
-**Model output:** A wearable-sensor-based assessment result.
-
-### 4.3 WOMAC Questionnaire-Based Assessment
-
-**Input:** Patient questionnaire responses and relevant patient information.
-
-The system uses a digital questionnaire based on the Western Ontario and McMaster Universities Osteoarthritis Index (WOMAC).
-
-WOMAC is used to assess three major symptom and functional areas:
-
-| Assessment area | Information collected |
+| Component | Purpose |
 |---|---|
-| Pain | Patient-reported pain |
-| Stiffness | Joint stiffness |
-| Physical Function | Difficulty performing daily activities |
+| ESP32 Development Board | Microcontroller for wearable sensor acquisition |
+| MPU6050 Sensors (2) | Measure acceleration and angular movement |
+| Piezoelectric Sensor | Captures movement-related vibration signals |
+| Smartphone Camera | Captures walking video for gait analysis |
+| Knee Straps | Secure wearable sensors during testing |
+| Jumper Wires | Electrical connections |
+| USB Power Supply | Powers the ESP32 prototype |
+| Laptop / Computer | Runs machine learning and application modules |
 
-The questionnaire-based model uses historical Osteoarthritis Initiative (OAI) questionnaire data.
+### Hardware Prototype Configuration
 
-An XGBoost regression model is trained to estimate the next recorded WOMAC score using previous questionnaire responses and relevant patient information.
+The initial wearable prototype is designed for one-leg testing.
 
-The model considers:
-
-- Previous WOMAC responses.
-- Age.
-- Sex.
-- Knee side.
-- Historical questionnaire information.
-
-The target is the next recorded WOMAC total score on a 0–96 scale.
-
-**Model output:** An estimated next-visit WOMAC score.
-
-This is a questionnaire-score forecasting model, not a direct diagnosis or a confirmed prediction of disease progression.
+- Two MPU6050 sensors are used to capture movement information.
+- One piezoelectric sensor is used for vibration signal acquisition.
+- ESP32 collects and transmits the sensor information for further processing.
 
 ---
 
-## 🧠 5. Machine Learning Architecture
+## 💻 5. Software and Technologies
 
-The project uses separate machine learning models because each input modality captures different information.
-
-| Machine Learning Model | Input | Algorithm / Method | Output |
-|---|---|---|---|
-| Vision Analysis | Walking video features | SVM | Gait assessment |
-| Sensor Analysis | MPU6050 and piezoelectric features | Trained sensor ML model | Sensor assessment |
-| WOMAC Analysis | Questionnaire and patient information | XGBoost Regression | Estimated next WOMAC score |
-| Risk Fusion | Three individual model outputs | Separate fusion model | Overall score (0–100) |
-
-### Why use three different models?
-
-A questionnaire provides information about what the patient experiences.
-
-Computer vision provides information about how the patient moves.
-
-Wearable sensors provide additional information about movement and vibration patterns.
-
-These are different types of information. Combining them can provide a broader assessment than relying on only one source.
-
-### 5.1 Vision-Based Model
-
-The vision model processes gait-related features extracted from MediaPipe Pose.
-
-It uses a trained SVM classifier to produce the vision assessment.
-
-### 5.2 Sensor-Based Model
-
-The sensor model processes the extracted features from the wearable hardware.
-
-It analyzes movement and vibration-related characteristics to generate the sensor assessment.
-
-### 5.3 WOMAC-Based Model
-
-The questionnaire model uses XGBoost regression to estimate the next recorded WOMAC score.
-
-It provides an additional patient-reported assessment input.
-
-### 5.4 Multimodal Risk-Fusion Model
-
-This is the central integration stage of the proposed system.
-
-Instead of displaying the three individual predictions as three separate final screening results, their outputs are intended to be supplied to another machine learning model.
-
-The fusion model receives:
-
-1. Vision model output.
-2. Sensor model output.
-3. WOMAC model output.
-
-It processes these three inputs together to generate a unified screening score between 0 and 100.
-
-The final score is intended to represent the combined screening assessment.
-
-The fusion model is a separate component and should be calibrated and evaluated using suitable labelled data before its score is interpreted as a meaningful risk estimate.
-
-**Current development status:** Individual assessment models are developed; final risk-fusion integration is in progress.
+| Technology | Application |
+|---|---|
+| Python | Machine learning and application development |
+| MediaPipe Pose | Human pose and gait analysis |
+| OpenCV | Video processing |
+| ESP32 | Wearable sensor interfacing |
+| MPU6050 | Motion and orientation sensing |
+| Piezoelectric Sensing | Movement-related vibration acquisition |
+| XGBoost | WOMAC score prediction |
+| Support Vector Machine (SVM) | Vision-based gait classification |
+| Machine Learning | Sensor and multimodal assessment |
+| NumPy | Numerical processing |
+| Pandas | Dataset processing |
+| Scikit-learn | Model development and evaluation |
+| Joblib | Machine learning model storage |
+| Arduino IDE | ESP32 programming |
+| Embedded C/C++ | Microcontroller programming |
+| HTML, CSS, JavaScript | Web interface |
+| Backend Application | Patient data processing and model integration |
 
 ---
 
-## 🏗️ 6. Complete System Architecture
+## 🏗️ 6. System Architecture
 
-The architecture consists of six major layers:
+The proposed system consists of five major sections:
 
-1. Patient Registration and Data Collection.
-2. Computer Vision-Based Assessment.
-3. Wearable Sensor-Based Assessment.
-4. Questionnaire-Based Assessment.
-5. Multimodal Machine Learning and Risk Fusion.
-6. Web-Based Result and Report Generation.
+1. Patient Registration and Questionnaire Collection.
+2. Camera-Based Gait Analysis.
+3. Wearable Motion and Vibration Sensing.
+4. Individual Machine Learning Models.
+5. Multimodal Risk Fusion and Report Generation.
 
-### 6.1 Overall Architecture Diagram
+### 6.1 Overall System Architecture
 
-The architecture below illustrates how the three independent assessment pathways are processed and integrated.
+The following architecture represents the complete information flow of the proposed system.
 
-<p align="center">
-  <img src="documentation/system_architecture.png"
-       alt="Complete OA System Architecture"
-       width="100%">
-</p>
+```mermaid
+flowchart TD
+    A["Patient Registration"] --> B["Patient Information"]
+    B --> C["WOMAC Questionnaire"]
 
-### 6.2 Data Flow Explanation
+    C --> D["WOMAC ML Model"]
 
-**Layer 1 – Patient Registration**
+    E["Smartphone Camera"] --> F["MediaPipe Pose"]
+    F --> G["Gait Feature Extraction"]
+    G --> H["Vision ML Model"]
 
-The healthcare worker registers the patient and enters the required information through the web application.
+    I["ESP32 Wearable System"] --> J["2 MPU6050 Sensors"]
+    I --> K["Piezoelectric Sensor"]
 
-**Layer 2 – Three Input Pathways**
+    J --> L["Motion Feature Extraction"]
+    K --> M["Vibration Feature Extraction"]
 
-The system collects information from three independent pathways:
+    L --> N["Sensor ML Model"]
+    M --> N
 
-- Smartphone camera for gait analysis.
-- ESP32 wearable hardware for motion and vibration sensing.
-- Digital WOMAC questionnaire for symptom assessment.
+    D --> O["Multimodal Risk Fusion"]
+    H --> O
+    N --> O
 
-**Layer 3 – Feature Extraction**
-
-Each input is processed separately.
-
-MediaPipe Pose extracts gait-related characteristics, the wearable system extracts sensor features, and the questionnaire module prepares the patient-reported information.
-
-**Layer 4 – Individual Machine Learning Models**
-
-Each pathway is processed using its corresponding trained model.
-
-The result is three individual model outputs.
-
-**Layer 5 – Multimodal Risk Fusion**
-
-The three model outputs are provided to the separate fusion model.
-
-The fusion model combines the three sources to calculate the intended overall screening score.
-
-**Layer 6 – Result and Report Generation**
-
-The web application presents the screening result and generates the patient report.
-
-### 6.3 Simplified Information Flow
-
-```text
-                 PATIENT REGISTRATION
-                          |
-             +------------+------------+
-             |            |            |
-          VIDEO        WEARABLE     QUESTIONNAIRE
-             |            |            |
-         MediaPipe     ESP32 +      WOMAC Data
-           Pose       Sensors          |
-             |        MPU6050          |
-             |        Piezoelectric    |
-             |            |            |
-        Gait Features  Sensor Features  |
-             |            |            |
-          Vision        Sensor        WOMAC
-           SVM           ML          XGBoost
-             |            |            |
-             +------------+------------+
-                          |
-                  THREE MODEL OUTPUTS
-                          |
-                MULTIMODAL RISK FUSION
-                          |
-                  OVERALL RISK SCORE
-                       (0–100)
-                          |
-                 SCREENING REPORT
-                          |
-                  WEB APPLICATION
+    O --> P["Overall Risk Score (0-100)"]
+    P --> Q["Screening Report"]
+    Q --> R["Web Interface"]
 ```
 
+### 6.2 Individual Machine Learning Modules
+
+| Module | Input | Processing | Output |
+|---|---|---|---|
+| Vision Analysis | Walking video | MediaPipe Pose and gait feature extraction | Vision model assessment |
+| Sensor Analysis | MPU6050 and piezoelectric data | Sensor signal processing and feature extraction | Sensor model assessment |
+| WOMAC Analysis | Patient questionnaire and relevant information | XGBoost prediction | Estimated next-visit WOMAC score |
+| Risk Fusion | Outputs from the three modules | Combined risk assessment | Overall score (0–100) |
+
+### 6.3 Architecture Description
+
+**Patient Information Module:** Collects patient details and manages registration.
+
+**Questionnaire Module:** Collects symptom-related responses and processes WOMAC information.
+
+**Vision Module:** Extracts gait and posture-related characteristics from walking videos.
+
+**Sensor Module:** Collects motion and vibration data through wearable hardware.
+
+**Machine Learning Module:** Processes the individual inputs using their respective trained models.
+
+**Risk Fusion Module:** Combines the three model outputs to calculate the overall screening risk score.
+
+**Report Generation Module:** Presents the final screening information through the web interface.
+
 ---
 
-## 🔄 7. Complete System Working Principle
+## 🔄 7. System Working Principle
 
-The complete project operates through the following stages.
+The complete system operates through the following stages.
 
 ### Step 1 – Patient Registration
 
-The healthcare worker opens the web application and registers the patient.
+The healthcare worker registers the patient through the web-based interface and enters the required patient information.
 
-The system collects the necessary patient information and creates a screening session.
+### Step 2 – Questionnaire Collection
 
-### Step 2 – Digital Questionnaire
+The patient completes the digital questionnaire containing information about pain, stiffness and physical functioning.
 
-The patient completes the WOMAC-based questionnaire.
-
-The responses provide information about pain, stiffness and physical functioning.
-
-The questionnaire data is prepared for the WOMAC machine learning model.
-
-### Step 3 – Camera-Based Gait Assessment
+### Step 3 – Camera-Based Gait Analysis
 
 The patient performs a walking assessment in front of a smartphone camera.
 
-The recorded video is processed using MediaPipe Pose.
+MediaPipe Pose identifies body landmarks and extracts gait-related movement features.
 
-Body landmarks are identified and gait-related characteristics are extracted.
+The extracted features are passed to the vision-based machine learning model.
 
-These features are passed to the trained SVM model.
+### Step 4 – Wearable Sensor Data Acquisition
 
-### Step 4 – Wearable Sensor Assessment
+The wearable system is attached to the patient's leg.
 
-The wearable prototype is attached to the patient's leg.
+Two MPU6050 sensors collect acceleration and angular movement information through the ESP32.
 
-The ESP32 collects measurements from two MPU6050 sensors and the piezoelectric sensor.
+The piezoelectric sensor captures movement-related vibration signals.
 
-The MPU6050 sensors capture acceleration and angular movement information.
+### Step 5 – Sensor Data Processing
 
-The piezoelectric sensor captures movement-related vibration information.
+The acquired sensor signals are processed to extract relevant features.
 
-### Step 5 – Sensor Feature Extraction
+The extracted features are passed to the trained sensor machine learning model for assessment.
 
-The collected sensor data is processed to obtain relevant movement and vibration characteristics.
+### Step 6 – WOMAC-Based Machine Learning Analysis
 
-The extracted sensor features are supplied to the trained sensor machine learning model.
+The questionnaire responses and relevant patient information are processed using the WOMAC-based XGBoost model.
 
-### Step 6 – Individual Model Predictions
-
-Three separate models process the three assessment pathways:
-
-- Vision SVM produces the gait assessment output.
-- Sensor ML model produces the wearable assessment output.
-- WOMAC XGBoost model estimates the next recorded questionnaire score.
+The model estimates the next recorded WOMAC score using historical questionnaire data.
 
 ### Step 7 – Multimodal Risk Fusion
 
-The three individual model outputs are intended to be passed to the separate multimodal risk-fusion model.
+The outputs from the vision model, sensor model and WOMAC model are provided to a separate fusion model.
 
-The fusion model combines these inputs to calculate a unified screening score between 0 and 100.
-
-This is the final integration stage of the system.
+The fusion model is designed to combine these three sources of information and calculate an overall screening risk score from 0 to 100.
 
 ### Step 8 – Screening Report Generation
 
-The web application presents the overall screening information.
-
-The generated report is intended to include:
-
-- Patient information.
-- Questionnaire assessment.
-- Vision-based assessment.
-- Sensor-based assessment.
-- Combined screening score.
-- Preliminary risk category.
-- General preventive suggestions.
-
-The report supports healthcare-worker review and further clinical evaluation when appropriate.
+The web application presents the overall screening result and generates a patient assessment report containing the available screening information and general preventive suggestions.
 
 ---
 
-## 🛠️ 8. Hardware Components
+## 📁 8. Repository Structure
 
-The project uses a low-cost wearable prototype built around an ESP32 microcontroller.
-
-| Hardware Component | Quantity | Purpose |
-|---|---:|---|
-| ESP32 Development Board | 1 | Sensor data acquisition and communication |
-| MPU6050 | 2 | Acceleration and angular movement measurement |
-| Piezoelectric Sensor | 1 | Movement-related vibration sensing |
-| Knee Straps | As required | Secure sensor placement |
-| Jumper Wires | As required | Electrical connections |
-| Smartphone | 1 | Walking video capture |
-| Laptop / Computer | 1 | Machine learning and application execution |
-
-### 8.1 ESP32 Microcontroller
-
-ESP32 acts as the central controller for the wearable sensor system.
-
-It collects the information from the connected sensors and provides the data for further processing.
-
-### 8.2 MPU6050 Motion Sensors
-
-The MPU6050 is a six-axis inertial measurement unit containing:
-
-- Three-axis accelerometer.
-- Three-axis gyroscope.
-
-Two MPU6050 sensors are used in the initial one-leg prototype to capture movement at two sensor positions.
-
-### 8.3 Piezoelectric Sensor
-
-The piezoelectric sensor converts mechanical deformation and vibration into an electrical signal.
-
-The signal is conditioned and acquired for further processing.
-
-### 8.4 Smartphone Camera
-
-A smartphone camera is used to capture the patient's walking video.
-
-The video is processed using MediaPipe Pose for gait-related feature extraction.
-
----
-
-## 💻 9. Software and Technologies
-
-| Technology | Purpose |
-|---|---|
-| Python | Machine learning and data processing |
-| MediaPipe Pose | Human pose estimation |
-| OpenCV | Video processing |
-| ESP32 | Embedded sensor acquisition |
-| Arduino IDE | ESP32 programming |
-| Embedded C/C++ | Hardware programming |
-| MPU6050 | Motion measurement |
-| Piezoelectric Sensing | Vibration acquisition |
-| SVM | Vision-based gait classification |
-| XGBoost | WOMAC score prediction |
-| Scikit-learn | Machine learning development |
-| NumPy | Numerical computation |
-| Pandas | Dataset processing |
-| Joblib | Model serialization |
-| HTML / CSS / JavaScript | Web interface technologies |
-
----
-
-## 📊 10. Dataset and Model Development
-
-### 10.1 WOMAC Dataset
-
-The questionnaire model uses historical data from the Osteoarthritis Initiative (OAI).
-
-The dataset is processed to create longitudinal questionnaire records.
-
-Previous questionnaire information is used as input, while the next recorded WOMAC total score is used as the prediction target.
-
-The target score ranges from 0 to 96.
-
-The model uses XGBoost regression to estimate the next recorded score.
-
-### 10.2 Vision Model Data
-
-The vision-based model uses gait-related features extracted from walking videos through the MediaPipe Pose pipeline.
-
-The current implementation uses approximately 22 gait-related features for bilateral gait analysis.
-
-These features are passed to an SVM model.
-
-### 10.3 Wearable Sensor Data
-
-The wearable sensor model uses features obtained from the MPU6050 and piezoelectric sensing pipeline.
-
-The current sensor analysis implementation processes 144 features.
-
-The trained model analyzes the extracted sensor information to produce its assessment output.
-
-### 10.4 Model Evaluation
-
-Each model should be evaluated independently using suitable test data and appropriate performance metrics.
-
-The fusion model requires its own evaluation using the combined outputs and suitable reference labels.
-
-Individual model performance should not be treated as proof of clinical screening accuracy.
-
----
-
-## 🌐 11. Web Application
-
-The web application acts as the user-facing platform for the complete screening workflow.
-
-It connects patient registration, assessment modules, machine learning processing and report generation.
-
-### Main Application Modules
-
-**1. Patient Registration**
-
-Collects and manages patient information.
-
-**2. Questionnaire Interface**
-
-Provides the digital WOMAC-based questionnaire.
-
-**3. Video Assessment**
-
-Allows the patient walking video to be processed by the vision model.
-
-**4. Sensor Assessment**
-
-Processes the wearable sensor data using the sensor ML model.
-
-**5. Machine Learning Integration**
-
-Connects the individual assessment modules and the risk-fusion component.
-
-**6. Result Page**
-
-Displays the available model results and the intended combined screening score.
-
-**7. Report Generation**
-
-Generates a patient assessment report containing the screening information.
-
----
-
-## 📁 12. Repository Structure
+The repository is organized into separate sections to maintain the hardware programs, machine learning modules, application files, testing results and documentation.
 
 ```text
-AI-Assisted-Early-Dedection-System-for-Ostreoarthritis-OA-/
+OA-Early-Screening-System/
 │
 ├── hardware/
 │   ├── mpu6050/
@@ -569,9 +318,9 @@ AI-Assisted-Early-Dedection-System-for-Ostreoarthritis-OA-/
 ├── machine_learning/
 │   │
 │   ├── womac_questionnaire/
-│   │   ├── dataset/
 │   │   ├── training/
-│   │   └── models/
+│   │   ├── models/
+│   │   └── prediction.py
 │   │
 │   ├── video_analysis/
 │   │   ├── gait_analysis_corrected.py
@@ -579,7 +328,8 @@ AI-Assisted-Early-Dedection-System-for-Ostreoarthritis-OA-/
 │   │
 │   ├── sensor_analysis/
 │   │   ├── training/
-│   │   └── models/
+│   │   ├── models/
+│   │   └── prediction.py
 │   │
 │   └── risk_fusion/
 │       ├── training/
@@ -596,91 +346,26 @@ AI-Assisted-Early-Dedection-System-for-Ostreoarthritis-OA-/
 │   └── sample_reports/
 │
 ├── documentation/
-│   └── system_architecture.png
+│   ├── system_architecture.png
+│   ├── workflow.png
+│   └── bill_of_materials.md
+│
+├── demo/
+│   └── prototype_video_link.md
 │
 ├── README.md
 └── LICENSE
 ```
 
-*Note: This is the intended logical organization of the project. Folder and filename entries should be adjusted to match the actual committed files. Do not upload empty folders or claim that unimplemented modules are complete.*
+*Note: The above is the recommended organized repository structure. Update filenames and folders to match the actual files committed to GitHub.*
 
 ---
 
-## 🚀 13. Installation and Execution
+## 📊 9. Development Status
 
-### Prerequisites
+The prototype has been developed through separate hardware, software and machine learning modules.
 
-- Python 3.10 or a compatible version for the project's dependencies.
-- Arduino IDE.
-- ESP32 board support package.
-- Required Python libraries.
-- Smartphone camera or webcam.
-- ESP32 wearable hardware.
-- Laptop or desktop computer.
-
-### Step 1 – Clone the Repository
-
-```bash
-git clone https://github.com/sundaram537/AI-Assisted-Early-Dedection-System-for-Ostreoarthritis-OA-.git
-```
-
-### Step 2 – Open the Project Folder
-
-```bash
-cd AI-Assisted-Early-Dedection-System-for-Ostreoarthritis-OA-
-```
-
-### Step 3 – Create a Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-### Step 4 – Activate the Environment
-
-Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-Linux / macOS:
-
-```bash
-source venv/bin/activate
-```
-
-### Step 5 – Install Dependencies
-
-If the repository contains a `requirements.txt` file:
-
-```bash
-pip install -r requirements.txt
-```
-
-Otherwise, install the dependencies specified by the individual modules.
-
-### Step 6 – Configure the ESP32
-
-1. Open Arduino IDE.
-2. Select the appropriate ESP32 board.
-3. Connect the wearable sensors.
-4. Upload the corresponding sensor programs.
-5. Verify the sensor readings.
-
-### Step 7 – Run the Application
-
-Follow the execution instructions provided in the frontend and backend folders.
-
-The exact startup commands depend on the application entry-point files and configuration.
-
----
-
-## 📈 14. Development Progress
-
-The prototype has been developed through separate hardware, machine learning and software modules.
-
-| Module | Status |
+| Module | Development Status |
 |---|---|
 | ESP32 and MPU6050 interfacing | Completed |
 | Piezoelectric sensor interfacing | Completed |
@@ -689,81 +374,76 @@ The prototype has been developed through separate hardware, machine learning and
 | Vision-based ML model | Developed |
 | Wearable sensor ML model | Developed |
 | WOMAC questionnaire ML model | Developed |
-| Patient registration | Completed |
-| Digital questionnaire | Completed |
-| Web application | Developed |
+| Patient registration interface | Completed |
+| Digital questionnaire interface | Completed |
+| Web-based application | Developed |
 | Screening report generation | Completed |
 | Multimodal risk-fusion integration | In progress |
-| Complete system validation | Pending further testing |
+| Complete system validation | Further testing required |
 
 ---
 
-## 🎯 15. Expected Outcomes
+## 🚀 10. Applications
 
-The proposed system aims to provide:
-
-- An affordable wearable sensor prototype for knee movement assessment.
-- Camera-based gait and posture analysis.
-- Questionnaire-based symptom assessment.
-- Independent machine learning analysis of three input modalities.
-- A unified experimental screening score between 0 and 100.
-- A web-based patient registration and assessment platform.
-- Automated patient screening report generation.
-
-The overall goal is to make preliminary OA risk assessment more accessible and support healthcare workers in resource-limited environments.
+- Preliminary osteoarthritis risk screening.
+- Primary Health Centres (PHCs).
+- Rural healthcare camps.
+- Community health screening programmes.
+- Movement and gait assessment.
+- Wearable healthcare monitoring research.
+- AI-assisted healthcare assessment.
+- Remote and resource-limited healthcare environments.
 
 ---
 
-## 🔮 16. Future Enhancements
+## 🔮 11. Future Enhancements
 
-- Complete and validate the multimodal risk-fusion model.
 - Improve gait measurement accuracy through calibration and filtering.
-- Improve sensor placement and wearable comfort.
-- Expand testing to additional participants.
-- Validate model outputs against appropriate clinical reference assessments.
-- Improve offline operation and local data storage.
-- Add multilingual support for regional healthcare environments.
+- Develop a more comprehensive multimodal risk-fusion model.
+- Validate the system using suitable clinical reference data.
+- Improve wearable sensor comfort and reliability.
 - Develop a dedicated mobile application.
-- Explore integration with primary healthcare systems.
+- Add multilingual support for regional healthcare environments.
+- Improve offline deployment and local data processing.
 - Conduct larger-scale prototype testing.
+- Explore integration with healthcare information systems.
+- Improve model performance through additional representative datasets.
 
 ---
 
-## ⚠️ 17. Medical Disclaimer
+## ⚠️ 12. Medical Disclaimer
 
-This project is an experimental research prototype intended for preliminary osteoarthritis risk screening.
+This project is an experimental research prototype developed for preliminary osteoarthritis risk screening.
 
-It is not a clinically validated diagnostic system and cannot confirm the presence, stage or severity of osteoarthritis.
+It is not a clinically validated diagnostic system and does not identify or confirm the presence or severity of osteoarthritis.
 
-The WOMAC model estimates a future recorded questionnaire score using historical data. This should not be interpreted as a clinical prediction of disease progression.
+The WOMAC-based model estimates a future questionnaire score based on historical data. Its prediction should not be interpreted as a clinical diagnosis or confirmed disease progression.
 
-The overall 0–100 score is an experimental screening output. Its clinical meaning depends on proper fusion-model development, calibration and validation.
+The generated risk score is an experimental screening indicator and must not replace professional medical assessment, radiological examination or treatment recommendations.
 
-The system does not replace professional medical assessment, radiological examination or treatment recommendations.
-
-All results should be interpreted by qualified healthcare professionals.
+All screening results should be interpreted with appropriate healthcare professional guidance.
 
 ---
 
-## 🏆 18. Project Information
+## 👨‍💻 13. Project Information
 
-| Detail | Information |
-|---|---|
-| Project Title | Multimodal AI-Based Early Osteoarthritis Risk Screening System |
-| Domain | Healthcare AI and Multimodal Sensing |
-| Hardware Platform | ESP32 |
-| Computer Vision | MediaPipe Pose |
-| Machine Learning | SVM and XGBoost |
-| Sensor Technology | MPU6050 and Piezoelectric Sensor |
-| Application | Web-Based Screening Platform |
-| Competition | Vishwakarma Awards 2026–27 |
-| Theme | Frontier Diagnostics – The Next Vital Signs |
-| Problem Statement | SIH26004 |
-| Focus | OA Risk Markers in North Eastern Region (NER) |
+**Project Title:** Multimodal AI-Based Early Osteoarthritis Risk Screening System
+
+**Project Domain:** Artificial Intelligence | Machine Learning | Computer Vision | Embedded Systems | Wearable Sensors | Healthcare Technology
+
+**Project Type:** Multidisciplinary Hardware and Software Prototype
+
+**Development Platform:** ESP32, Python and Web Technologies
+
+**Competition:** Vishwakarma Awards 2026–27
+
+**Theme:** Frontier Diagnostics – The Next Vital Signs
+
+**Problem Statement:** SIH26004 – AI-Assisted Early Detection System for Osteoarthritis (OA) Risk Markers in North Eastern Region (NER)
 
 ---
 
-## 👨‍💻 19. Developer
+## 👨‍💻 14. Developer
 
 **Sundaram S**
 
@@ -772,16 +452,12 @@ All results should be interpreted by qualified healthcare professionals.
 
 ---
 
-## 📜 20. License
+## 📜 15. License
 
-This project is licensed under the MIT License. Refer to the `LICENSE` file for details.
+This project is licensed under the MIT License. Refer to the `LICENSE` file for more information.
 
 ---
 
-<p align="center">
-  <b>Combining Computer Vision, Wearable Sensing and Artificial Intelligence for Accessible Healthcare Screening.</b>
-</p>
+⭐ If you find this project interesting, consider starring the repository.
 
-<p align="center">
-  ⭐ If you find this project interesting, consider starring this repository!
-</p>
+**Building affordable AI-assisted healthcare screening solutions through multimodal sensing and intelligent analysis.**
