@@ -1,3 +1,8 @@
+# Dev names and emails
+1.SUNDARAM S S \
+2.THENAPPAN S\
+3.SAVARI SANTHOSH A\
+4.Vishva C\
 # 🦵 Multimodal AI-Based Early Osteoarthritis Risk Screening System
 
 An intelligent, low-cost and portable osteoarthritis (OA) risk-screening prototype integrating wearable motion sensors, computer vision, questionnaire-based assessment and machine learning to support preliminary OA risk assessment.
